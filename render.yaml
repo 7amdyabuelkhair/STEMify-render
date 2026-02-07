@@ -1,0 +1,21 @@
+# Render.com deployment config - FREE tier
+# Deploy at: https://render.com (connect your GitHub repo)
+
+services:
+  - type: web
+    name: stemify-auth
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_KEY
+        value: admin-stemify-2024
+
